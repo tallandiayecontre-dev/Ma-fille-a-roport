@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082b59">
+<title>Aéroport Transfert 221 | Réservation</title>
+<style>
+:root{--navy:#082b59;--blue:#1254a0;--yellow:#ffd21c;--green:#168447;--red:#d62828;--ink:#142238;--muted:#617087;--line:#dce4ef}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f3f6fb}
+header{background:linear-gradient(120deg,#061d3c,#1254a0);color:white;padding:22px 16px 28px}
+.wrap{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:14px}.flag{width:58px;height:38px;display:flex;border:1px solid #ffffff55;flex-shrink:0}.flag i{flex:1}.flag i:nth-child(1){background:#168447}.flag i:nth-child(2){background:#ffd21c;position:relative}.flag i:nth-child(2):after{content:"★";position:absolute;inset:0;text-align:center;color:#168447;font-style:normal;font-size:20px;line-height:38px}.flag i:nth-child(3){background:#d62828}
+h1{font-size:clamp(25px,5vw,42px);margin:0;letter-spacing:.3px}header p{margin:8px 0 0;color:#e5efff}
+main{padding:22px 14px 45px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #09264d0d}
+.hero h2{font-size:25px;margin:0 0 10px;color:var(--navy)}.hero p{color:var(--muted);line-height:1.5}
+.price{background:#fff8d9;border:1px solid #f0d56a;border-radius:16px;padding:18px}.price strong{font-size:28px;color:var(--red)}.price .total{display:block;color:var(--navy);font-size:22px;font-weight:bold;margin-top:8px}
+.tabs{display:flex;gap:10px;margin:22px 0 14px}.tabs button{flex:1;border:0;border-radius:12px;padding:14px 10px;font-weight:bold;background:#e2eaf5;color:var(--navy);cursor:pointer}.tabs button.active{background:var(--yellow);color:#15243a}
+section[hidden]{display:none}h3{margin:0 0 16px;color:var(--navy);font-size:22px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{font-size:14px;font-weight:bold;color:#34445c;display:block}input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd6e4;border-radius:10px;font:inherit;background:white;color:var(--ink)}textarea{min-height:85px;resize:vertical}.full{grid-column:1/-1}.inline{display:flex;gap:8px;align-items:end}.inline>*:first-child{flex:1}
+button.primary{border:0;background:var(--green);color:white;border-radius:11px;padding:14px 18px;font-weight:bold;font-size:16px;cursor:pointer}.secondary{border:1px solid #b8c8dc;background:#f6f9fd;color:var(--navy);border-radius:10px;padding:11px;font-weight:bold;cursor:pointer}
+.note{font-size:13px;color:var(--muted);line-height:1.5}.success{display:none;margin-top:14px;padding:13px;border-radius:10px;background:#e8f7ee;color:#155d32;white-space:pre-wrap}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}form{grid-template-columns:1fr}.full{grid-column:auto}.brand{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="flag" aria-label="Drapeau du Sénégal"><i></i><i></i><i></i></div>
+    <div><h1>AÉROPORT TRANSFERT 221</h1><p>Transport privé • Dakar – Aéroport AIBD • Sénégal</p></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="panel"><h2>Votre transfert, en toute tranquillité.</h2>
+      <p>Réservez votre course en ligne. Indiquez votre adresse, votre destination, la date et l’heure de départ. La localisation GPS et le selfie sont facultatifs.</p>
+      <p><b>Téléphone / WhatsApp :</b> <a href="tel:+221784005100">78 400 51 00</a></p>
+    </div>
+    <div class="price"><b>Dakar ↔ Aéroport AIBD</b><br><strong>25 000 F CFA</strong><br>Course avec climatisation
+      <span class="total">+ péage 2 000 F = 27 000 F CFA</span><p class="note">Le péage est à la charge du client et inclus dans le total annoncé.</p>
+    </div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="active" id="clientTab" type="button" onclick="showTab('client')">Réserver une course</button>
+    <button id="driverTab" type="button" onclick="showTab('driver')">Espace chauffeur</button>
+  </div>
+  <section id="client">
+    <div class="card"><h3>Réservation client</h3>
+      <form id="bookingForm">
+        <label>Nom du client *<input name="name" required placeholder="Votre nom"></label>
+        <label>Téléphone *<input name="phone" required type="tel" placeholder="Votre numéro"></label>
+        <label class="full">Adresse de départ *<div class="inline"><input id="start" name="start" required placeholder="Quartier, rue, repère"><button class="secondary" type="button" onclick="locate()">Ma position GPS</button></div></label>
+        <label class="full">Destination *<input name="destination" required value="Aéroport international Blaise Diagne (AIBD)"></label>
+        <label>Date de départ *<input name="date" type="date" required></label>
+        <label>Heure de départ *<input name="time" type="time" required></label>
+        <label>Catégorie de véhicule *<select name="category" required><option value="">Choisir</option><option>Berline climatisée</option><option>4x4 / SUV</option><option>Van</option></select></label>
+        <label>Nombre de passagers<select name="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 ou plus</option></select></label>
+        <label class="full">Selfie (facultatif)<input type="file" accept="image/*" capture="user"></label>
+        <label class="full">Précisions (facultatif)<textarea name="details" placeholder="Bagages, numéro de vol, point de rencontre…"></textarea></label>
+        <div class="full"><p class="note">Tarif indicatif pour Dakar–AIBD : 25 000 F CFA + 2 000 F CFA de péage = 27 000 F CFA. Le prix d'autres trajets doit être confirmé.</p><button class="primary" type="submit">Envoyer ma demande sur WhatsApp</button></div>
+      </form><div class="success" id="bookingResult"></div>
+    </div>
+  </section>
+  <section id="driver" hidden>
+    <div class="card"><h3>Inscription chauffeur</h3>
+      <form id="driverForm">
+        <label>Nom complet *<input name="driverName" required></label>
+        <label>Téléphone *<input name="driverPhone" required type="tel"></label>
+        <label>Catégorie du véhicule *<select name="vehicle" required><option value="">Choisir</option><option>Berline</option><option>SUV / 4x4</option><option>Van</option></select></label>
+        <label>Couleur du véhicule<input name="color" value="Gris"></label>
+        <label>Matricule / immatriculation *<input name="plate" required placeholder="Ex. DK-1234-AA"></label>
+        <label>Photo du véhicule (facultatif)<input type="file" accept="image/*" capture="environment"></label>
+        <div class="full"><p class="note"><b>Frais d'intégration annoncés : 2 000 F CFA.</b><br>Commission prévue : 10 % ou 2 000 F CFA par course, selon les modalités à convenir. L'inscription n'est pas encore un paiement en ligne.</p><button class="primary" type="submit">Envoyer ma demande chauffeur</button></div>
+      </form><div class="success" id="driverResult"></div>
+    </div>
+  </section>
+</main>
+<footer>© Aéroport Transfert 221 • Sénégal 🇸🇳<br>Prototype de réservation — les demandes sont envoyées au numéro WhatsApp indiqué.</footer>
+<script>
+const WA='221784005100';
+function showTab(tab){
+ document.getElementById('client').hidden=tab!=='client';
+ document.getElementById('driver').hidden=tab!=='driver';
+ document.getElementById('clientTab').classList.toggle('active',tab==='client');
+ document.getElementById('driverTab').classList.toggle('active',tab==='driver');
+}
+function locate(){
+ const field=document.getElementById('start');
+ if(!navigator.geolocation){alert("La localisation GPS n'est pas disponible sur cet appareil.");return;}
+ field.value="Recherche de votre position…";
+ navigator.geolocation.getCurrentPosition(pos=>{
+   field.value=`Position GPS : ${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
+ },()=>{field.value="";alert("Position indisponible. Saisissez votre adresse manuellement.");},{enableHighAccuracy:true,timeout:12000});
+}
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target);
+ const msg=`Bonjour Aéroport Transfert 221, je souhaite réserver une course.%0ANom : ${encodeURIComponent(d.get('name'))}%0ATéléphone : ${encodeURIComponent(d.get('phone'))}%0ADépart : ${encodeURIComponent(d.get('start'))}%0ADestination : ${encodeURIComponent(d.get('destination'))}%0ADate : ${encodeURIComponent(d.get('date'))}%0AHeure : ${encodeURIComponent(d.get('time'))}%0AVéhicule : ${encodeURIComponent(d.get('category'))}%0APassagers : ${encodeURIComponent(d.get('passengers'))}%0APrécisions : ${encodeURIComponent(d.get('details')||'Aucune')}%0ATarif Dakar–AIBD : 27 000 F CFA, péage compris.`;
+ document.getElementById('bookingResult').style.display='block';
+ document.getElementById('bookingResult').textContent="Votre demande est prête. WhatsApp va s'ouvrir pour l'envoyer. Vérifiez les informations avant l'envoi.";
+ window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');
+});
+document.getElementById('driverForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target);
+ const msg=`Bonjour, je souhaite m'inscrire comme chauffeur Aéroport Transfert 221.%0ANom : ${encodeURIComponent(d.get('driverName'))}%0ATéléphone : ${encodeURIComponent(d.get('driverPhone'))}%0ACatégorie : ${encodeURIComponent(d.get('vehicle'))}%0ACouleur : ${encodeURIComponent(d.get('color'))}%0AMatricule : ${encodeURIComponent(d.get('plate'))}%0AFrais d'intégration annoncés : 2 000 F CFA.`;
+ document.getElementById('driverResult').style.display='block';
+ document.getElementById('driverResult').textContent="Votre demande est prête. WhatsApp va s'ouvrir pour l'envoyer.";
+ window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');
+});
+</script>
+</body>
+</html>
