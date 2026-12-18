@@ -1,0 +1,14 @@
+AÉROPORT TRANSFERT 221 — prototype de site web
+
+Pour tester :
+1. Décompressez le fichier ZIP.
+2. Ouvrez index.html dans Chrome ou un autre navigateur.
+3. Autorisez la localisation si vous souhaitez utiliser le bouton GPS.
+4. Les formulaires préparent un message WhatsApp vers +221 78 400 51 00.
+
+Limites :
+- Ceci est un prototype statique, pas encore un service hébergé sur Internet.
+- Les demandes WhatsApp ne sont envoyées qu'après confirmation par l'utilisateur dans WhatsApp.
+- Les photos choisies ne sont pas téléversées ni conservées.
+- Pas encore de compte utilisateur, tableau de bord chauffeur, paiement, base de données ou suivi GPS en direct.
+- L'hébergement gratuit dépend du fournisseur et de ses conditions.
